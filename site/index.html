@@ -1,17 +1,18 @@
 <!doctype html>
-<!-- tech.sanskarinstitutions.com — Sanskar Tech portal. "Blueprint" art direction.
+<!-- tech.sanskarinstitutions.com — Sanskar Tech portal. Corporate minimalist premium.
      Static HTML/CSS/JS, no framework, no build step, no external CDN, no images, no webfonts. -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content="Sanskar Tech — in-house software for Sanskar Institutions. Download DocFill Studio and open the Sanskar CRM." />
-<meta name="color-scheme" content="dark" />
-<meta name="theme-color" content="#08090C" />
+<meta name="color-scheme" content="light" />
+<meta name="theme-color" content="#ffffff" />
 <title>Sanskar Tech — Software, built in-house</title>
-<!-- Progressive enhancement flag: JS-hidden states are opt-in via .js on <html>.
-     Without JS this class never appears, so reveal/showcase content renders fully visible. -->
-<script>document.documentElement.classList.add("js");</script>
+<!-- Progressive enhancement: the .js flag that opts into JS-hidden states is added
+     by app.js itself (see IIFE top), immediately before the reveal logic that clears
+     it. If the script never loads/parses/runs, .js never appears and all content
+     renders fully visible — the reveal hide can't outlive the code that undoes it. -->
 <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -23,15 +24,8 @@
   <div class="loader-inner">
     <div class="loader-mark" aria-hidden="true">SANSKAR<span class="mid">·</span>TECH</div>
     <div class="loader-rail" aria-hidden="true"><span class="loader-fill" id="loaderFill"></span></div>
-    <div class="loader-count" aria-hidden="true"><span id="loaderCount">000</span> → 100</div>
   </div>
-  <span class="loader-shutter loader-shutter-top" aria-hidden="true"></span>
-  <span class="loader-shutter loader-shutter-bottom" aria-hidden="true"></span>
-  <span class="loader-seam" aria-hidden="true"></span>
 </div>
-
-<!-- Ambient survey scan-line (single pick-one ambient motion) -->
-<span class="scanline" id="scanline" aria-hidden="true"></span>
 
 <header class="site-header" id="top">
   <div class="frame header-inner">
@@ -56,21 +50,16 @@
   <!-- ============================ HERO ============================ -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="frame hero-frame">
-      <span class="rail-index" aria-hidden="true">01</span>
-
       <div class="hero-copy">
-        <p class="eyebrow hero-eyebrow" data-stagger="0">01 / IN-HOUSE SOFTWARE</p>
-        <h1 class="hero-title" id="hero-title">
-          <span class="hero-line hero-line-1" data-stagger="1">Software,</span>
-          <span class="hero-line hero-line-2" data-stagger="2">built <span class="nowrap">in-house<span class="dot">.</span></span></span>
-        </h1>
-        <p class="hero-sub" data-stagger="3">
+        <p class="eyebrow hero-eyebrow" data-stagger="0">In-house software</p>
+        <h1 class="hero-title" id="hero-title" data-stagger="1">Software, built in-house.</h1>
+        <p class="hero-sub" data-stagger="2">
           The tools Sanskar Institutions runs on — document automation and lead
           management. Fast, private, engineered for our own teams.
         </p>
-        <div class="hero-cta" data-stagger="4">
-          <a class="btn btn-primary btn-magnetic" id="heroPrimary" href="/crm">Open CRM</a>
-          <a class="btn btn-ghost" href="#downloads">
+        <div class="hero-cta" data-stagger="3">
+          <a class="btn btn-primary" href="/crm">Open CRM</a>
+          <a class="btn btn-secondary" href="#downloads">
             Download DocFill
             <svg class="btn-arrow" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M8 3v8m0 0 3-3m-3 3-3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -79,15 +68,10 @@
         </div>
       </div>
 
-      <!-- DocFill app mock — bleeds past the right gutter, grounded shadow beneath. -->
-      <div class="hero-mock" data-stagger="5" role="img" aria-label="DocFill Studio application window, filling an offer letter">
+      <!-- DocFill app mock — refined monochrome product window. -->
+      <div class="hero-mock" data-stagger="4" role="img" aria-label="DocFill Studio application window, filling an offer letter">
         <div class="app" id="heroApp">
           <div class="app-titlebar">
-            <span class="app-dots" aria-hidden="true">
-              <span class="app-dot d-red"></span>
-              <span class="app-dot d-amber"></span>
-              <span class="app-dot d-green"></span>
-            </span>
             <span class="app-file" aria-hidden="true">front-office-offer.docx</span>
           </div>
           <div class="app-body">
@@ -132,101 +116,78 @@
   <!-- ============================ PRODUCTS ============================ -->
   <section class="section" id="products" aria-labelledby="products-title">
     <div class="frame">
-      <span class="rail-index" aria-hidden="true">02</span>
       <header class="section-head">
-        <p class="eyebrow" data-reveal>02 / PRODUCTS</p>
+        <p class="eyebrow" data-reveal>Products</p>
         <h2 class="section-title" id="products-title" data-reveal>Software we build and run.</h2>
       </header>
 
       <ul class="product-grid" role="list">
         <li class="pcard pcard-wide" data-reveal>
-          <span class="pcard-index" aria-hidden="true">P-01</span>
           <h3 class="pcard-name">DocFill Studio</h3>
           <p class="pcard-desc">Fill thousands of documents from one template. Native desktop app for macOS — no browser, no upload, nothing leaves the machine.</p>
           <ul class="pcard-features" role="list">
-            <li><span class="pcard-feat-idx" aria-hidden="true">01</span> Map a spreadsheet of records onto any .docx template</li>
-            <li><span class="pcard-feat-idx" aria-hidden="true">02</span> Batch-generate print-ready PDFs in one pass</li>
-            <li><span class="pcard-feat-idx" aria-hidden="true">03</span> Fully offline — data never leaves the device</li>
+            <li>Map a spreadsheet of records onto any .docx template</li>
+            <li>Batch-generate print-ready PDFs in one pass</li>
+            <li>Fully offline — data never leaves the device</li>
           </ul>
-          <p class="pcard-meta">MACOS · ARM64 / X64 · .DMG</p>
-          <a class="tlink" href="#downloads">
-            <span class="tlink-label">Go to downloads</span>
-            <span class="tlink-underline" aria-hidden="true"></span>
-          </a>
+          <p class="pcard-meta">macOS · arm64 / x64 · .dmg</p>
+          <a class="tlink" href="#downloads">Go to downloads<span class="tlink-arrow" aria-hidden="true">→</span></a>
         </li>
 
         <li class="pcard pcard-narrow" data-reveal>
-          <span class="pcard-index" aria-hidden="true">P-02</span>
           <h3 class="pcard-name">Sanskar CRM</h3>
           <p class="pcard-desc">Capture, assign, and convert leads across the team. Web and native.</p>
-          <p class="pcard-meta">WEB · NATIVE · LIVE</p>
-          <a class="tlink" href="/crm">
-            <span class="tlink-label">Open CRM</span>
-            <span class="tlink-underline" aria-hidden="true"></span>
-          </a>
+          <p class="pcard-meta">Web · Native · Live</p>
+          <a class="tlink" href="/crm">Open CRM<span class="tlink-arrow" aria-hidden="true">→</span></a>
         </li>
       </ul>
     </div>
   </section>
 
-  <!-- ============================ DOCFILL PINNED SHOWCASE ============================ -->
-  <section class="showcase" id="docfill" aria-labelledby="docfill-title">
-    <div class="showcase-track" id="showcaseTrack">
-      <div class="frame showcase-sticky">
-        <span class="rail-index" aria-hidden="true">—</span>
-        <div class="showcase-grid">
-          <div class="showcase-copy">
-            <p class="eyebrow" data-reveal>DOCFILL STUDIO</p>
-            <h2 class="section-title" id="docfill-title" data-reveal>One template. Every document.</h2>
-            <ol class="showcase-steps" id="showcaseSteps" data-reveal>
-              <li class="step is-active" data-step="0"><span class="step-idx">S1</span> Pick a template</li>
-              <li class="step" data-step="1"><span class="step-idx">S2</span> Map records to fields</li>
-              <li class="step" data-step="2"><span class="step-idx">S3</span> Export print-ready PDF</li>
-            </ol>
-          </div>
+  <!-- ============================ DOCFILL CAPABILITIES ============================ -->
+  <section class="section section-alt" id="docfill" aria-labelledby="docfill-title">
+    <div class="frame">
+      <div class="showcase-grid">
+        <div class="showcase-copy">
+          <p class="eyebrow" data-reveal>DocFill Studio</p>
+          <h2 class="section-title" id="docfill-title" data-reveal>One template. Every document.</h2>
+          <p class="showcase-lead" data-reveal>A single, offline workflow from template to print-ready output.</p>
+          <ol class="showcase-steps" data-reveal>
+            <li class="step"><span class="step-idx">01</span> Pick a template</li>
+            <li class="step"><span class="step-idx">02</span> Map records to fields</li>
+            <li class="step"><span class="step-idx">03</span> Export print-ready PDF</li>
+          </ol>
+        </div>
 
-          <div class="showcase-mock">
-            <div class="app app-lg" id="showcaseApp">
-              <div class="app-titlebar">
-                <span class="app-dots" aria-hidden="true">
-                  <span class="app-dot d-red"></span>
-                  <span class="app-dot d-amber"></span>
-                  <span class="app-dot d-green"></span>
-                </span>
-                <span class="app-file" aria-hidden="true">front-office-offer.docx</span>
-              </div>
-              <div class="app-body">
-                <nav class="app-sidebar" aria-hidden="true">
-                  <span class="app-tab is-active" data-tab="templates">Templates</span>
-                  <span class="app-tab" data-tab="records">Records</span>
-                  <span class="app-tab" data-tab="export">Export</span>
-                </nav>
-                <div class="app-pane" aria-hidden="true">
-                  <div class="app-form">
-                    <span class="form-row">
-                      <span class="form-label">Name</span>
-                      <span class="form-field" data-field="0">Ananya Sharma</span>
-                    </span>
-                    <span class="form-row">
-                      <span class="form-label">Role</span>
-                      <span class="form-field" data-field="1">Front Office Manager</span>
-                    </span>
-                    <span class="form-row">
-                      <span class="form-label">Department</span>
-                      <span class="form-field" data-field="2">Rooms Division</span>
-                    </span>
-                    <span class="form-row">
-                      <span class="form-label">Start Date</span>
-                      <span class="form-field" data-field="3">01 / 08 / 2026</span>
-                    </span>
-                    <span class="form-row">
-                      <span class="form-label">Location</span>
-                      <span class="form-field" data-field="4">Udaipur, Rajasthan</span>
-                    </span>
+        <!-- Showcase mock shows the Export step (03) — a batch run — rather than
+             repeating the hero's Records form, so the two windows differ. -->
+        <div class="showcase-mock" data-reveal>
+          <div class="app app-lg" id="showcaseApp" role="img" aria-label="DocFill Studio exporting a batch of offer letters to PDF">
+            <div class="app-titlebar">
+              <span class="app-file" aria-hidden="true">128 records · offer-letter.docx</span>
+            </div>
+            <div class="app-body">
+              <nav class="app-sidebar" aria-hidden="true">
+                <span class="app-tab" data-tab="templates">Templates</span>
+                <span class="app-tab" data-tab="records">Records</span>
+                <span class="app-tab is-active" data-tab="export">Export</span>
+              </nav>
+              <div class="app-pane" aria-hidden="true">
+                <div class="export-view">
+                  <div class="export-head">
+                    <span class="export-title">Exporting batch</span>
+                    <span class="export-count">96 / 128</span>
                   </div>
-                  <div class="app-actionbar">
-                    <span class="app-chip">Export PDF</span>
-                  </div>
+                  <div class="export-rail"><span class="export-fill"></span></div>
+                  <ul class="export-list">
+                    <li class="export-item is-done"><span class="export-doc">offer-letter-0094.pdf</span><span class="export-state">Done</span></li>
+                    <li class="export-item is-done"><span class="export-doc">offer-letter-0095.pdf</span><span class="export-state">Done</span></li>
+                    <li class="export-item is-active"><span class="export-doc">offer-letter-0096.pdf</span><span class="export-state">Writing</span></li>
+                    <li class="export-item"><span class="export-doc">offer-letter-0097.pdf</span><span class="export-state">Queued</span></li>
+                  </ul>
+                </div>
+                <div class="app-actionbar">
+                  <span class="app-chip">Print-ready · A4</span>
                 </div>
               </div>
             </div>
@@ -239,9 +200,8 @@
   <!-- ============================ DOWNLOADS ============================ -->
   <section class="section" id="downloads" aria-labelledby="downloads-title">
     <div class="frame">
-      <span class="rail-index" aria-hidden="true">03</span>
       <header class="section-head">
-        <p class="eyebrow" data-reveal>03 / DOWNLOADS</p>
+        <p class="eyebrow" data-reveal>Downloads</p>
         <h2 class="section-title" id="downloads-title" data-reveal>DocFill Studio, newest first.</h2>
       </header>
 
@@ -285,7 +245,7 @@
       </table>
 
       <p class="spec-note">
-        <span class="spec-note-tag" aria-hidden="true">NOTE</span>
+        <span class="spec-note-tag" aria-hidden="true">Note</span>
         macOS: on first launch, right-click the app and choose <strong>Open</strong> — the build is unsigned.
       </p>
     </div>
@@ -294,15 +254,14 @@
   <!-- ============================ CRM BANNER ============================ -->
   <section class="section section-crm" id="crm" aria-labelledby="crm-title">
     <div class="frame">
-      <span class="rail-index" aria-hidden="true">04</span>
       <div class="crm-banner" data-reveal>
         <div class="crm-copy">
-          <p class="eyebrow" data-reveal>04 / OPERATIONS</p>
+          <p class="eyebrow" data-reveal>Operations</p>
           <h2 class="crm-title" id="crm-title">Access the panel.</h2>
           <p class="crm-text">The lead-management surface for the team. Login required — for Sanskar Institutions members.</p>
         </div>
         <div class="crm-actions">
-          <a class="btn btn-primary" href="/crm">
+          <a class="btn btn-crm" href="/crm">
             Open CRM
             <svg class="btn-arrow" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -324,7 +283,7 @@
       <a href="#downloads">Downloads</a>
       <a href="/crm">CRM</a>
     </nav>
-    <p class="footer-copy"><span id="year">2026</span> · SANSKAR INSTITUTIONS</p>
+    <p class="footer-copy"><span id="year">2026</span> · Sanskar Institutions</p>
   </div>
 </footer>
 
